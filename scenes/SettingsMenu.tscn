@@ -1,0 +1,161 @@
+[gd_scene load_steps=2 format=3 uid="uid://h1i3k5m7o9q1s"]
+
+[ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="1_settings"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -350.0
+offset_right = 300.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "设置"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="AudioSection" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioTitle" type="Label" parent="Panel/VBoxContainer/AudioSection"]
+layout_mode = 2
+text = "音频设置"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="BGMRow" type="HBoxContainer" parent="Panel/VBoxContainer/AudioSection"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="BGMMuteButton" type="Button" parent="Panel/VBoxContainer/AudioSection/BGMRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(80, 35)
+text = "🔊 BGM"
+theme_override_font_sizes/font_size = 14
+focus_mode = 2
+
+[node name="BGMSlider" type="HSlider" parent="Panel/VBoxContainer/AudioSection/BGMRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200, 30)
+max_value = 1.0
+value = 0.7
+focus_mode = 2
+
+[node name="BGMValueLabel" type="Label" parent="Panel/VBoxContainer/AudioSection/BGMRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "70%"
+custom_minimum_size = Vector2(50, 0)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="SFXRow" type="HBoxContainer" parent="Panel/VBoxContainer/AudioSection"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="SFXMuteButton" type="Button" parent="Panel/VBoxContainer/AudioSection/SFXRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(80, 35)
+text = "🔊 SFX"
+theme_override_font_sizes/font_size = 14
+focus_mode = 2
+
+[node name="SFXSlider" type="HSlider" parent="Panel/VBoxContainer/AudioSection/SFXRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200, 30)
+max_value = 1.0
+value = 0.8
+focus_mode = 2
+
+[node name="SFXValueLabel" type="Label" parent="Panel/VBoxContainer/AudioSection/SFXRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+custom_minimum_size = Vector2(50, 0)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="DisplaySection" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DisplayTitle" type="Label" parent="Panel/VBoxContainer/DisplaySection"]
+layout_mode = 2
+text = "显示设置"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="FullscreenButton" type="Button" parent="Panel/VBoxContainer/DisplaySection"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200, 45)
+text = "全屏模式"
+theme_override_font_sizes/font_size = 18
+focus_mode = 2
+
+[node name="ControlsSection" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ControlsTitle" type="Label" parent="Panel/VBoxContainer/ControlsSection"]
+layout_mode = 2
+text = "操作说明"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="ControlsText" type="RichTextLabel" parent="Panel/VBoxContainer/ControlsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 180)
+theme_override_font_sizes/normal_font_size = 14
+focus_mode = 0
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200, 45)
+text = "关闭"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2

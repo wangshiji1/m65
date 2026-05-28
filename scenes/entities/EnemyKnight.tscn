@@ -1,0 +1,96 @@
+[gd_scene load_steps=9 format=3 uid="uid://enemyknight001"]
+
+[ext_resource type="Script" path="res://scripts/enemies/EnemyKnight.gd" id="1_knight"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 40.0
+
+[sub_resource type="Image" id="Image_knight"]
+data = {
+"data": PackedByteArray(200, 200, 220, 255, 200, 200, 220, 255, 200, 200, 220, 255, 200, 200, 220, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_knight"]
+image = SubResource("Image_knight")
+
+[sub_resource type="Image" id="Image_shield"]
+data = {
+"data": PackedByteArray(150, 150, 180, 255, 150, 150, 180, 255, 150, 150, 180, 255, 150, 150, 180, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_shield"]
+image = SubResource("Image_shield")
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(7, 12), Vector2(7, 12.5), Vector2(7, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_knight"]
+data = {
+"": {
+"idle": SubResource("Animation_idle")
+}
+}
+
+[node name="EnemyKnight" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_knight")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(7, 12)
+modulate = Color(0.8, 0.8, 0.9, 1)
+texture = SubResource("ImageTexture_knight")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+position = Vector2(0, -12)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detection")
+
+[node name="AttackArea" type="Area2D" parent="." groups=["enemy_attack"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="HurtFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="Shield" type="Node2D" parent="."]
+position = Vector2(20, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Shield"]
+scale = Vector2(4, 8)
+modulate = Color(0.6, 0.6, 0.7, 1)
+texture = SubResource("ImageTexture_shield")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+animation_libraries = {
+"": SubResource("AnimationLibrary_knight")
+}
+autoplay = "idle"

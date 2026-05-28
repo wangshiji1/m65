@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://platform00000001"]
+
+[ext_resource type="Script" path="res://scripts/levels/Platform.gd" id="1_platform"]
+
+[sub_resource type="Image" id="Image_platform_stone"]
+data = {
+"data": PackedByteArray(100, 100, 100, 255, 120, 120, 120, 255, 100, 100, 100, 255, 120, 120, 120, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_platform_wood"]
+data = {
+"data": PackedByteArray(139, 90, 43, 255, 160, 110, 60, 255, 139, 90, 43, 255, 160, 110, 60, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_platform_stone"]
+image = SubResource("Image_platform_stone")
+
+[sub_resource type="ImageTexture" id="ImageTexture_platform_wood"]
+image = SubResource("Image_platform_wood")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_platform"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_platform_stone")}],
+"loop": true,
+"name": &"stone",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_platform_wood")}],
+"loop": true,
+"name": &"wood",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(96, 16)
+
+[node name="Platform" type="StaticBody2D" groups=["platform"]]
+script = ExtResource("1_platform")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_platform")
+animation = &"stone"
+autoplay = "stone"
+scale = Vector2(24, 4)
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")

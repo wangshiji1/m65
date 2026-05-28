@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3 uid="uid://player000000001"]
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(40, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(24, 40)
+
+[sub_resource type="Image" id="Image_player"]
+data = {
+"data": PackedByteArray(50, 150, 250, 255, 50, 150, 250, 255, 50, 150, 250, 255, 50, 150, 250, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_player"]
+image = SubResource("Image_player")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_player")}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.15, "texture": SubResource("ImageTexture_player")}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_player")}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_player")}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.08, "texture": SubResource("ImageTexture_player")}],
+"loop": false,
+"name": &"attack_1",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.08, "texture": SubResource("ImageTexture_player")}],
+"loop": false,
+"name": &"attack_2",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.08, "texture": SubResource("ImageTexture_player")}],
+"loop": false,
+"name": &"attack_3",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.15, "texture": SubResource("ImageTexture_player")}],
+"loop": true,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.3, "texture": SubResource("ImageTexture_player")}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_player")}],
+"loop": false,
+"name": &"dead",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle"
+autoplay = "idle"
+scale = Vector2(8, 48)
+modulate = Color(0.2, 0.6, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+position = Vector2(0, -4)
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_attack")
+position = Vector2(0, -4)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+position = Vector2(0, -4)
+
+[node name="InvincibilityTimer" type="Timer" parent="."]
+wait_time = 1.0
+one_shot = false
+
+[node name="AttackCooldownTimer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = false
+
+[node name="DashCooldownTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = false

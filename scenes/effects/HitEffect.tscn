@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://hiteffect0000001"]
+
+[sub_resource type="Image" id="Image_hit_white"]
+data = {
+"data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_hit_red"]
+data = {
+"data": PackedByteArray(255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_hit_white"]
+image = SubResource("Image_hit_white")
+
+[sub_resource type="ImageTexture" id="ImageTexture_hit_red"]
+image = SubResource("Image_hit_red")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hit"]
+animations = [{
+"frames": [{"duration": 0.1, "texture": SubResource("ImageTexture_hit_white")}, {"duration": 0.1, "texture": SubResource("ImageTexture_hit_red")}, {"duration": 0.1, "texture": SubResource("ImageTexture_hit_white")}],
+"loop": false,
+"name": &"hit",
+"speed": 10.0
+}]
+
+[node name="HitEffect" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hit")
+animation = &"hit"
+autoplay = "hit"
+scale = Vector2(8, 8)
+modulate = Color(1, 1, 1, 1)
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="LifetimeTimer" to="." method="queue_free"]

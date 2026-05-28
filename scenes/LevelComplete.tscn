@@ -1,0 +1,120 @@
+[gd_scene load_steps=2 format=3 uid="uid://f3g5h7j9k1l2m"]
+
+[ext_resource type="Script" path="res://scripts/ui/LevelComplete.gd" id="1_levelcomplete"]
+
+[node name="LevelComplete" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_levelcomplete")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.2, 0.1, 0.95)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 15
+
+[node name="LevelCompleteLabel" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "关卡完成！"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+
+[node name="ChapterLabel" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "章节 1-1 完成！"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 1, 0.8, 1)
+
+[node name="StarsContainer" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="RewardsContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="GoldReward" type="VBoxContainer" parent="VBoxContainer/RewardsContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="GoldIcon" type="Label" parent="VBoxContainer/RewardsContainer/GoldReward"]
+layout_mode = 2
+text = "💰"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="GoldLabel" type="Label" parent="VBoxContainer/RewardsContainer/GoldReward"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+100"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="ExpReward" type="VBoxContainer" parent="VBoxContainer/RewardsContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ExpIcon" type="Label" parent="VBoxContainer/RewardsContainer/ExpReward"]
+layout_mode = 2
+text = "✨"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="ExpLabel" type="Label" parent="VBoxContainer/RewardsContainer/ExpReward"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+50"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="NextLevelButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 55)
+text = "下一关"
+theme_override_font_sizes/font_size = 22
+focus_mode = 2
+
+[node name="ChapterSelectButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 55)
+text = "返回章节选择"
+theme_override_font_sizes/font_size = 22
+focus_mode = 2

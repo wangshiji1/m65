@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://checkpoint000001"]
+
+[ext_resource type="Script" path="res://scripts/levels/Checkpoint.gd" id="1_checkpoint"]
+
+[sub_resource type="Image" id="Image_flag_inactive"]
+data = {
+"data": PackedByteArray(128, 128, 128, 255, 128, 128, 128, 255, 128, 128, 128, 255, 128, 128, 128, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_flag_active"]
+data = {
+"data": PackedByteArray(0, 200, 0, 255, 0, 200, 0, 255, 0, 200, 0, 255, 0, 200, 0, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_flag_inactive"]
+image = SubResource("Image_flag_inactive")
+
+[sub_resource type="ImageTexture" id="ImageTexture_flag_active"]
+image = SubResource("Image_flag_active")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flag"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_flag_inactive")}],
+"loop": true,
+"name": &"inactive",
+"speed": 5.0
+}, {
+"frames": [{"duration": 0.2, "texture": SubResource("ImageTexture_flag_inactive")}, {"duration": 0.2, "texture": SubResource("ImageTexture_flag_active")}],
+"loop": true,
+"name": &"active",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(32, 64)
+
+[node name="Checkpoint" type="Area2D" groups=["checkpoint"]]
+script = ExtResource("1_checkpoint")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_flag")
+animation = &"inactive"
+autoplay = "inactive"
+scale = Vector2(8, 16)
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="ActivationParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -32)
+emitting = false
+amount = 20
+lifetime = 1.0
+speed_scale = 1.0
+local_coords = true
+texture = null

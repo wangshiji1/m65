@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://projectile000001"]
+
+[ext_resource type="Script" path="res://scripts/items/Projectile.gd" id="1_projectile"]
+
+[sub_resource type="Image" id="Image_projectile_purple"]
+data = {
+"data": PackedByteArray(148, 0, 211, 255, 148, 0, 211, 255, 148, 0, 211, 255, 148, 0, 211, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_projectile_red"]
+data = {
+"data": PackedByteArray(255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_projectile_purple"]
+image = SubResource("Image_projectile_purple")
+
+[sub_resource type="ImageTexture" id="ImageTexture_projectile_red"]
+image = SubResource("Image_projectile_red")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_projectile"]
+animations = [{
+"frames": [{"duration": 0.1, "texture": SubResource("ImageTexture_projectile_purple")}, {"duration": 0.1, "texture": SubResource("ImageTexture_projectile_red")}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_projectile"]
+radius = 10.0
+
+[node name="Projectile" type="Area2D" groups=["projectile"]]
+script = ExtResource("1_projectile")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_projectile")
+animation = &"fly"
+autoplay = "fly"
+scale = Vector2(5, 20)
+modulate = Color(0.58, 0, 0.827, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_projectile")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true

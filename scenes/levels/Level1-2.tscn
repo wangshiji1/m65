@@ -1,0 +1,453 @@
+[gd_scene load_steps=17 format=3 uid="uid://level1-2"]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelBackground.gd" id="1_background"]
+[ext_resource type="Script" path="res://scripts/levels/Checkpoint.gd" id="2_checkpoint"]
+[ext_resource type="Script" path="res://scripts/levels/Goal.gd" id="3_goal"]
+[ext_resource type="Script" path="res://scripts/levels/Platform.gd" id="4_platform"]
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="5_player"]
+[ext_resource type="Script" path="res://scripts/enemies/EnemySlime.gd" id="6_slime"]
+[ext_resource type="Script" path="res://scripts/enemies/EnemyBat.gd" id="7_bat"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_floor"]
+size = Vector2(2000, 64)
+
+[sub_resource type="RectangleShape2D" id="RectShape_platform"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="RectShape_small_platform"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="RectShape_player"]
+size = Vector2(24, 48)
+
+[sub_resource type="RectangleShape2D" id="RectShape_attack"]
+size = Vector2(60, 50)
+
+[sub_resource type="RectangleShape2D" id="RectShape_hurt"]
+size = Vector2(20, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape_checkpoint"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_goal"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectShape_spike"]
+size = Vector2(32, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape_detection"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_attack_area"]
+radius = 50.0
+
+[node name="Level1-2" type="Node2D"]
+script = null
+
+[node name="Background" type="ParallaxBackground" parent="."]
+script = ExtResource("1_background")
+scroll_scale_base = 0.1
+follow_camera = true
+
+[node name="SkyLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.1, 0.1)
+z_index = -200
+
+[node name="Sky" type="ColorRect" parent="Background/SkyLayer"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 4000.0
+offset_bottom = 1200.0
+color = Color(0.3, 0.4, 0.7, 1)
+
+[node name="MountainsLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.3, 0.3)
+z_index = -150
+
+[node name="Mountains" type="ColorRect" parent="Background/MountainsLayer"]
+offset_left = 0.0
+offset_top = 400.0
+offset_right = 4000.0
+offset_bottom = 800.0
+color = Color(0.25, 0.3, 0.4, 1)
+
+[node name="TreesLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(0.5, 0.5)
+z_index = -100
+
+[node name="Trees" type="ColorRect" parent="Background/TreesLayer"]
+offset_left = 0.0
+offset_top = 500.0
+offset_right = 4000.0
+offset_bottom = 900.0
+color = Color(0.15, 0.35, 0.2, 1)
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(400, -100)
+zoom = Vector2(1, 1)
+make_current = true
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(100, -100)
+script = ExtResource("5_player")
+move_speed = 320.0
+jump_force = -650.0
+max_health = 100
+base_attack_damage = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectShape_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, -8)
+
+[node name="AttackHitbox" type="Area2D" parent="Player"]
+position = Vector2(40, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackHitbox"]
+shape = SubResource("RectShape_attack")
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("RectShape_hurt")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(1000, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectShape_floor")
+
+[node name="FloorSprite" type="ColorRect" parent="Floor"]
+offset_left = -1000.0
+offset_top = -32.0
+offset_right = 1000.0
+offset_bottom = 32.0
+color = Color(0.3, 0.25, 0.15, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(400, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectShape_platform")
+
+[node name="Sprite" type="ColorRect" parent="Platform1"]
+offset_left = -96.0
+offset_top = -16.0
+offset_right = 96.0
+offset_bottom = 16.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(700, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectShape_small_platform")
+
+[node name="Sprite" type="ColorRect" parent="Platform2"]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(950, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("RectShape_platform")
+
+[node name="Sprite" type="ColorRect" parent="Platform3"]
+offset_left = -96.0
+offset_top = -16.0
+offset_right = 96.0
+offset_bottom = 16.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="MovingPlatform1" type="StaticBody2D" parent="."]
+position = Vector2(1200, -200)
+script = ExtResource("4_platform")
+move_speed = 80.0
+move_mode = 0
+path_points = PackedVector2Array(1200, -200, 1400, -200)
+wait_time = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform1"]
+shape = SubResource("RectShape_small_platform")
+
+[node name="Sprite" type="ColorRect" parent="MovingPlatform1"]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+color = Color(0.5, 0.4, 0.25, 1)
+
+[node name="MovingPlatform2" type="StaticBody2D" parent="."]
+position = Vector2(1550, -150)
+script = ExtResource("4_platform")
+move_speed = 60.0
+move_mode = 0
+path_points = PackedVector2Array(1550, -150, 1550, -280, 1700, -280, 1700, -150)
+wait_time = 0.8
+rotation_speed = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform2"]
+shape = SubResource("RectShape_small_platform")
+
+[node name="Sprite" type="ColorRect" parent="MovingPlatform2"]
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 16.0
+color = Color(0.5, 0.4, 0.25, 1)
+
+[node name="Spike1" type="Area2D" parent="."]
+position = Vector2(600, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike1"]
+shape = SubResource("RectShape_spike")
+
+[node name="Sprite" type="ColorRect" parent="Spike1"]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="Spike2" type="Area2D" parent="."]
+position = Vector2(640, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike2"]
+shape = SubResource("RectShape_spike")
+
+[node name="Sprite" type="ColorRect" parent="Spike2"]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="Spike3" type="Area2D" parent="."]
+position = Vector2(1100, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike3"]
+shape = SubResource("RectShape_spike")
+
+[node name="Sprite" type="ColorRect" parent="Spike3"]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 8.0
+color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="EnemySlime1" type="CharacterBody2D" parent="."]
+position = Vector2(300, -40)
+script = ExtResource("6_slime")
+max_health = 60
+attack_power = 12
+exp_reward = 25
+gold_reward = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime1"]
+shape = SubResource("RectShape_player")
+
+[node name="Sprite" type="ColorRect" parent="EnemySlime1"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 0.2, 1)
+
+[node name="DetectionArea" type="Area2D" parent="EnemySlime1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime1/DetectionArea"]
+shape = SubResource("CircleShape_detection")
+
+[node name="AttackArea" type="Area2D" parent="EnemySlime1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime1/AttackArea"]
+shape = SubResource("CircleShape_attack_area")
+
+[node name="HurtFlashTimer" type="Timer" parent="EnemySlime1"]
+wait_time = 0.1
+one_shot = true
+
+[node name="EnemySlime2" type="CharacterBody2D" parent="."]
+position = Vector2(800, -40)
+script = ExtResource("6_slime")
+max_health = 60
+attack_power = 12
+exp_reward = 25
+gold_reward = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime2"]
+shape = SubResource("RectShape_player")
+
+[node name="Sprite" type="ColorRect" parent="EnemySlime2"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 0.2, 1)
+
+[node name="DetectionArea" type="Area2D" parent="EnemySlime2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime2/DetectionArea"]
+shape = SubResource("CircleShape_detection")
+
+[node name="AttackArea" type="Area2D" parent="EnemySlime2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySlime2/AttackArea"]
+shape = SubResource("CircleShape_attack_area")
+
+[node name="HurtFlashTimer" type="Timer" parent="EnemySlime2"]
+wait_time = 0.1
+one_shot = true
+
+[node name="EnemyBat1" type="CharacterBody2D" parent="."]
+position = Vector2(550, -200)
+script = ExtResource("7_bat")
+max_health = 40
+attack_power = 15
+exp_reward = 30
+gold_reward = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat1"]
+shape = SubResource("RectShape_player")
+
+[node name="Sprite" type="ColorRect" parent="EnemyBat1"]
+offset_left = -18.0
+offset_top = -12.0
+offset_right = 18.0
+offset_bottom = 12.0
+color = Color(0.4, 0.2, 0.5, 1)
+
+[node name="DetectionArea" type="Area2D" parent="EnemyBat1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat1/DetectionArea"]
+shape = SubResource("CircleShape_detection")
+
+[node name="AttackArea" type="Area2D" parent="EnemyBat1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat1/AttackArea"]
+shape = SubResource("CircleShape_attack_area")
+
+[node name="HurtFlashTimer" type="Timer" parent="EnemyBat1"]
+wait_time = 0.1
+one_shot = true
+
+[node name="EnemyBat2" type="CharacterBody2D" parent="."]
+position = Vector2(1000, -250)
+script = ExtResource("7_bat")
+max_health = 40
+attack_power = 15
+exp_reward = 30
+gold_reward = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat2"]
+shape = SubResource("RectShape_player")
+
+[node name="Sprite" type="ColorRect" parent="EnemyBat2"]
+offset_left = -18.0
+offset_top = -12.0
+offset_right = 18.0
+offset_bottom = 12.0
+color = Color(0.4, 0.2, 0.5, 1)
+
+[node name="DetectionArea" type="Area2D" parent="EnemyBat2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat2/DetectionArea"]
+shape = SubResource("CircleShape_detection")
+
+[node name="AttackArea" type="Area2D" parent="EnemyBat2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBat2/AttackArea"]
+shape = SubResource("CircleShape_attack_area")
+
+[node name="HurtFlashTimer" type="Timer" parent="EnemyBat2"]
+wait_time = 0.1
+one_shot = true
+
+[node name="EnemyKnight1" type="CharacterBody2D" parent="."]
+position = Vector2(1300, -40)
+script = ExtResource("6_slime")
+max_health = 100
+attack_power = 20
+exp_reward = 50
+gold_reward = 35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyKnight1"]
+shape = SubResource("RectShape_player")
+
+[node name="Sprite" type="ColorRect" parent="EnemyKnight1"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 20.0
+offset_bottom = 24.0
+color = Color(0.5, 0.5, 0.6, 1)
+
+[node name="DetectionArea" type="Area2D" parent="EnemyKnight1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyKnight1/DetectionArea"]
+shape = SubResource("CircleShape_detection")
+
+[node name="AttackArea" type="Area2D" parent="EnemyKnight1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyKnight1/AttackArea"]
+shape = SubResource("CircleShape_attack_area")
+
+[node name="HurtFlashTimer" type="Timer" parent="EnemyKnight1"]
+wait_time = 0.1
+one_shot = true
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(900, -50)
+script = ExtResource("2_checkpoint")
+checkpoint_id = "cp_1-2_01"
+respawn_offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint"]
+shape = SubResource("CircleShape_checkpoint")
+
+[node name="Sprite" type="ColorRect" parent="Checkpoint"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 8.0
+color = Color(1, 0.8, 0, 1)
+
+[node name="ActivationParticles" type="CPUParticles2D" parent="Checkpoint"]
+position = Vector2(0, -16)
+emitting = false
+amount = 20
+lifetime = 1.0
+texture = null
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1850, -80)
+script = ExtResource("3_goal")
+gold_reward = 80
+exp_reward = 50
+require_all_enemies = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape_goal")
+
+[node name="Sprite" type="ColorRect" parent="Goal"]
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = 32.0
+color = Color(1, 0, 0, 1)
+
+[node name="GlowParticles" type="CPUParticles2D" parent="Goal"]
+emitting = true
+amount = 15
+lifetime = 1.5
+texture = null
+
+[node name="CelebrationParticles" type="CPUParticles2D" parent="Goal"]
+emitting = false
+amount = 50
+lifetime = 2.0
+texture = null

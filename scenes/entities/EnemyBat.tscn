@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://enemybat00001"]
+
+[ext_resource type="Script" path="res://scripts/enemies/EnemyBat.gd" id="1_bat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 25.0
+
+[sub_resource type="Image" id="Image_bat"]
+data = {
+"data": PackedByteArray(150, 80, 200, 255, 150, 80, 200, 255, 150, 80, 200, 255, 150, 80, 200, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_bat"]
+image = SubResource("Image_bat")
+
+[sub_resource type="Animation" id="Animation_fly"]
+resource_name = "fly"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(7, 5), Vector2(7, 6), Vector2(7, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bat"]
+data = {
+"": {
+"fly": SubResource("Animation_fly")
+}
+}
+
+[node name="EnemyBat" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_bat")
+gravity_scale = 0.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(7, 5)
+modulate = Color(0.6, 0.3, 0.8, 1)
+texture = SubResource("ImageTexture_bat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detection")
+
+[node name="AttackArea" type="Area2D" parent="." groups=["enemy_attack"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="HurtFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+animation_libraries = {
+"": SubResource("AnimationLibrary_bat")
+}
+autoplay = "fly"

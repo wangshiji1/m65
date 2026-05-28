@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://trapspike000001"]
+
+[ext_resource type="Script" path="res://scripts/items/TrapSpike.gd" id="1_trapspike"]
+
+[sub_resource type="Image" id="Image_spike_hidden"]
+data = {
+"data": PackedByteArray(100, 100, 100, 0, 100, 100, 100, 0, 100, 100, 100, 0, 100, 100, 100, 0),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_spike_extended"]
+data = {
+"data": PackedByteArray(128, 128, 128, 255, 128, 128, 128, 255, 128, 128, 128, 255, 128, 128, 128, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_spike_hidden"]
+image = SubResource("Image_spike_hidden")
+
+[sub_resource type="ImageTexture" id="ImageTexture_spike_extended"]
+image = SubResource("Image_spike_extended")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spike"]
+animations = [{
+"frames": [{"duration": 0.3, "texture": SubResource("ImageTexture_spike_hidden")}, {"duration": 3.0, "texture": SubResource("ImageTexture_spike_extended")}, {"duration": 0.3, "texture": SubResource("ImageTexture_spike_hidden")}],
+"loop": true,
+"name": &"spike",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spike"]
+size = Vector2(32, 8)
+
+[node name="TrapSpike" type="Area2D" groups=["trap"]]
+script = ExtResource("1_trapspike")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_spike")
+animation = &"spike"
+autoplay = "spike"
+scale = Vector2(8, 2)
+modulate = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_spike")

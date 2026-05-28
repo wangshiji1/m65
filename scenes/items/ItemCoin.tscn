@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://itemcoin000001"]
+
+[ext_resource type="Script" path="res://scripts/items/ItemCoin.gd" id="1_itemcoin"]
+
+[sub_resource type="Image" id="Image_coin"]
+data = {
+"data": PackedByteArray(255, 215, 0, 255, 255, 215, 0, 255, 255, 215, 0, 255, 255, 215, 0, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_coin"]
+image = SubResource("Image_coin")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_coin"]
+animations = [{
+"frames": [{"duration": 0.1, "texture": SubResource("ImageTexture_coin")}],
+"loop": true,
+"name": &"rotate",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
+radius = 12.0
+
+[node name="ItemCoin" type="Area2D" groups=["item"]]
+script = ExtResource("1_itemcoin")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_coin")
+animation = &"rotate"
+autoplay = "rotate"
+scale = Vector2(6, 24)
+modulate = Color(1, 0.843, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_coin")

@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://itempowerup0001"]
+
+[ext_resource type="Script" path="res://scripts/items/ItemPowerup.gd" id="1_itempowerup"]
+
+[sub_resource type="Image" id="Image_powerup_blue"]
+data = {
+"data": PackedByteArray(0, 100, 255, 255, 0, 100, 255, 255, 0, 100, 255, 255, 0, 100, 255, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_powerup_red"]
+data = {
+"data": PackedByteArray(255, 50, 50, 255, 255, 50, 50, 255, 255, 50, 50, 255, 255, 50, 50, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_powerup_gold"]
+data = {
+"data": PackedByteArray(255, 200, 0, 255, 255, 200, 0, 255, 255, 200, 0, 255, 255, 200, 0, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_powerup_blue"]
+image = SubResource("Image_powerup_blue")
+
+[sub_resource type="ImageTexture" id="ImageTexture_powerup_red"]
+image = SubResource("Image_powerup_red")
+
+[sub_resource type="ImageTexture" id="ImageTexture_powerup_gold"]
+image = SubResource("Image_powerup_gold")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_powerup"]
+animations = [{
+"frames": [{"duration": 0.3, "texture": SubResource("ImageTexture_powerup_blue")}, {"duration": 0.3, "texture": SubResource("ImageTexture_powerup_red")}, {"duration": 0.3, "texture": SubResource("ImageTexture_powerup_gold")}],
+"loop": true,
+"name": &"glow",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_powerup"]
+radius = 16.0
+
+[node name="ItemPowerup" type="Area2D" groups=["item"]]
+script = ExtResource("1_itempowerup")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_powerup")
+animation = &"glow"
+autoplay = "glow"
+scale = Vector2(8, 32)
+modulate = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_powerup")

@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://chest00000000001"]
+
+[ext_resource type="Script" path="res://scripts/items/Chest.gd" id="1_chest"]
+
+[sub_resource type="Image" id="Image_chest_closed"]
+data = {
+"data": PackedByteArray(139, 90, 43, 255, 139, 90, 43, 255, 139, 90, 43, 255, 139, 90, 43, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="Image" id="Image_chest_opened"]
+data = {
+"data": PackedByteArray(160, 120, 60, 255, 160, 120, 60, 255, 160, 120, 60, 255, 160, 120, 60, 255),
+"format": "RGBA8",
+"size": Vector2i(4, 1)
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_chest_closed"]
+image = SubResource("Image_chest_closed")
+
+[sub_resource type="ImageTexture" id="ImageTexture_chest_opened"]
+image = SubResource("Image_chest_opened")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chest"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_chest_closed")}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("ImageTexture_chest_opened")}],
+"loop": true,
+"name": &"opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chest"]
+size = Vector2(40, 32)
+
+[node name="Chest" type="Area2D" groups=["interactable"]]
+script = ExtResource("1_chest")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_chest")
+animation = &"closed"
+autoplay = "closed"
+scale = Vector2(10, 8)
+modulate = Color(0.545, 0.353, 0.169, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_chest")
+
+[node name="OpenTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

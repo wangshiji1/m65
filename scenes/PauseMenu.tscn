@@ -1,0 +1,170 @@
+[gd_scene load_steps=5 format=3 uid="uid://d9k2m4n6b8v0c"]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/AchievementPanel.tscn" id="2_ach"]
+[ext_resource type="PackedScene" path="res://scenes/SkinSelectPanel.tscn" id="3_skin"]
+[ext_resource type="PackedScene" path="res://scenes/DifficultySelect.tscn" id="4_diff"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -320.0
+offset_right = 200.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "游戏暂停"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="SaveStatusLabel" type="Label" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "存档成功！"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="ResumeButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "继续游戏"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="SaveButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "手动存档"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="LoadButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "读档"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="AchievementsButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "成就"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="SkinsButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "皮肤"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="DifficultyButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "难度"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="SettingsButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "设置"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250, 50)
+text = "返回主菜单"
+theme_override_font_sizes/font_size = 20
+focus_mode = 2
+
+[node name="AchievementPanel" parent="." instance=ExtResource("2_ach")]
+unique_name_in_owner = true
+
+[node name="SkinSelectPanel" parent="." instance=ExtResource("3_skin")]
+unique_name_in_owner = true
+
+[node name="DifficultySelect" parent="." instance=ExtResource("4_diff")]
+unique_name_in_owner = true
+
+[node name="LoadPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -180.0
+offset_right = 225.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadContent" type="VBoxContainer" parent="LoadPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LoadTitle" type="Label" parent="LoadPanel/LoadContent"]
+layout_mode = 2
+text = "选择存档"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="LoadSlotContainer" type="VBoxContainer" parent="LoadPanel/LoadContent"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="CloseLoadButton" type="Button" parent="LoadPanel/LoadContent"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "关闭"
+theme_override_font_sizes/font_size = 16
+focus_mode = 2

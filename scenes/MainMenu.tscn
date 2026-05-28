@@ -1,0 +1,172 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5y6t3v2w1x0z"]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/AchievementPanel.tscn" id="2_ach"]
+[ext_resource type="PackedScene" path="res://scenes/SkinSelectPanel.tscn" id="3_skin"]
+[ext_resource type="PackedScene" path="res://scenes/DifficultySelect.tscn" id="4_diff"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -380.0
+offset_right = 200.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "冒险传说"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="SubtitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "- 主菜单 -"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="SpacerTop" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "开始游戏"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "继续游戏"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="AchievementsButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "成就"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="SkinsButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "皮肤"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="DifficultyButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "难度选择"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "难度: 普通"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "设置"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 60)
+text = "退出游戏"
+theme_override_font_sizes/font_size = 24
+focus_mode = 2
+
+[node name="AchievementPanel" parent="." instance=ExtResource("2_ach")]
+unique_name_in_owner = true
+
+[node name="SkinSelectPanel" parent="." instance=ExtResource("3_skin")]
+unique_name_in_owner = true
+
+[node name="DifficultySelect" parent="." instance=ExtResource("4_diff")]
+unique_name_in_owner = true
+
+[node name="SaveSlotPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SaveSlotContent" type="VBoxContainer" parent="SaveSlotPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SaveSlotTitle" type="Label" parent="SaveSlotPanel/SaveSlotContent"]
+layout_mode = 2
+text = "选择存档"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+
+[node name="SaveSlotContainer" type="VBoxContainer" parent="SaveSlotPanel/SaveSlotContent"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="CloseSlotButton" type="Button" parent="SaveSlotPanel/SaveSlotContent"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+text = "返回"
+theme_override_font_sizes/font_size = 18
+focus_mode = 2
